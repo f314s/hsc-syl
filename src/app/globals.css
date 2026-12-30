@@ -1,0 +1,99 @@
+/*
+ * HSC Syllabus Quest — global design system.
+ *
+ * Extracted from the single-file original (hsc-syllabus_colored.html, its
+ * inline style block): CSS custom properties (--bg --card --ink --mut
+ * --line --acc --hl), the html.light overrides, the dotted body background,
+ * the sticky header with its rainbow border-image, tabs/pills, cards, the
+ * skewed h3 ribbon, details/summary, leaf rows, chips, pct badges, study
+ * links, the flash animation, .res result rows, crumb, footer and list
+ * styles. Plain CSS only — no Tailwind, no webfonts.
+ *
+ * A handful of additions sit at the end (colour-scheme, search-result
+ * helper paddings, button resets for result rows, focus-visible ring and
+ * a prefers-reduced-motion block). Nothing else was changed.
+ */
+
+:root{--bg:#0d0f1a;--card:#161a2b;--ink:#eef1ff;--mut:#9aa3c7;--line:#343b63;--acc:#7c5cff;--hl:#5b4b00}
+html.light{--bg:#f4f1ea;--card:#fff;--ink:#14162a;--mut:#5b6080;--line:#14162a;--acc:#6d28d9;--hl:#fff3a3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(color-mix(in srgb,var(--ink) 9%,transparent) 1.2px,transparent 1.4px);background-size:16px 16px;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Noto Sans Bengali","Kalpurush","Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);padding:8px 12px 10px;border-bottom:5px solid;border-image:linear-gradient(90deg,#f43f5e,#fbbf24,#a3e635,#14b8a6,#3b82f6,#a855f7) 1}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h1{margin:0 6px 0 0;font:900 21px/1 Impact,"Arial Black",system-ui,sans-serif;font-style:italic;letter-spacing:.05em;text-transform:uppercase;text-shadow:2px 2px 0 var(--acc)}
+input[type=search]{flex:1;min-width:150px;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;box-shadow:3px 3px 0 var(--acc)}
+.xpw{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:800;min-width:150px}
+.xp{height:10px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);overflow:hidden}.xp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f43f5e,#fbbf24,#a3e635,#3b82f6,#a855f7);transition:width .4s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tabs.sub{margin:0 0 14px}
+.tab{border:2px solid var(--c,var(--ink));background:var(--card);color:var(--ink);padding:6px 13px;border-radius:10px;cursor:pointer;font:inherit;font-weight:800;box-shadow:3px 3px 0 var(--c,var(--acc));transition:transform .08s,box-shadow .08s}
+.tab:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--c,var(--acc))}.tab:active{transform:translate(3px,3px);box-shadow:0 0 0}
+.tab.on{background:var(--c,var(--acc));color:var(--on,#fff)}
+main{max-width:1040px;margin:0 auto;padding:14px 12px}
+.card{background:var(--card);border:3px solid var(--c,var(--line));border-radius:14px;padding:10px 14px 12px;margin-bottom:16px;box-shadow:6px 6px 0 var(--c,var(--line))}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:18px;align-items:start}.grid .card{margin:0}
+h3{display:inline-block;margin:0 0 8px;padding:2px 12px;background:var(--c,var(--acc));color:var(--on,#fff);font:900 16px/1.4 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;transform:skew(-7deg);border-radius:4px}
+h2{font:900 15px/1 Impact,"Arial Black",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:18px 0 10px;color:var(--ink)}h2::before{content:"▶ ";color:var(--c,var(--acc))}
+details{margin:3px 0}details>details,details>.leaf{margin-left:16px}
+.card>details{border-left:4px solid var(--c,var(--line));padding-left:8px;margin:8px 0}
+summary{cursor:pointer;padding:4px 4px;border-radius:8px}summary:hover{background:color-mix(in srgb,var(--c,var(--acc)) 16%,transparent)}
+.card>details>summary b{font-weight:900;color:var(--c,var(--ink));filter:brightness(1.05)}
+.leaf{padding:3px 4px;border-radius:8px}.leaf:hover{background:color-mix(in srgb,var(--c,var(--acc)) 12%,transparent)}
+.leaf label{cursor:pointer}.leaf input{margin-right:7px;width:17px;height:17px;vertical-align:-3px;accent-color:var(--c,var(--acc))}
+.leaf.done{background:color-mix(in srgb,var(--c,var(--acc)) 14%,transparent)}.leaf.done label span{color:var(--mut);text-decoration:line-through}
+.chip{display:inline-block;border:1px solid var(--c,var(--acc));background:color-mix(in srgb,var(--c,var(--acc)) 20%,transparent);color:var(--ink);border-radius:999px;padding:0 8px;font-size:11px;font-weight:800;margin:0 0 0 5px;white-space:nowrap;text-transform:uppercase;letter-spacing:.03em}
+.pct{background:var(--c,var(--acc));color:var(--on,#fff);border-radius:6px;padding:0 6px;font-size:11px;font-weight:900;margin-left:7px}.mut{color:var(--mut)}
+.lk{border:0;background:none;cursor:pointer;padding:0 4px;font-size:15px}.links{padding:5px 0 5px 24px}
+.links a{display:inline-block;margin:3px 7px 3px 0;padding:3px 10px;border:2px solid var(--c,var(--acc));border-radius:9px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:700;box-shadow:2px 2px 0 var(--c,var(--acc));transition:transform .08s}
+.links a:hover{transform:translate(-1px,-1px)}.links a:active{transform:translate(2px,2px);box-shadow:none}
+.links a.yt{background:#e62117;border-color:#e62117;box-shadow:2px 2px 0 #7a0f0a;color:#fff}
+.flash{background:var(--hl);animation:f 2.5s forwards}@keyframes f{to{background:transparent}}
+.res{padding:8px 10px;margin:6px 0;border:2px solid var(--line);border-left:8px solid var(--c,var(--acc));border-radius:10px;cursor:pointer;background:var(--card)}.res:hover{transform:translateX(3px);border-color:var(--c,var(--acc))}.crumb{font-size:12px;color:var(--mut)}
+ul{margin:4px 0 4px 18px;padding:0}li{cursor:pointer;padding:1px 0}li:hover{color:var(--c,var(--acc));font-weight:700}
+footer{max-width:1040px;margin:0 auto;padding:6px 12px 26px;color:var(--mut);font-size:13px}
+
+/* ---- Additions (not in the original style block) ---- */
+
+/* Colour scheme so native controls (checkboxes, search clear, scrollbars)
+   follow the theme. The custom-property overrides stay in html.light above;
+   only color-scheme is set here. */
+html{color-scheme:dark}
+html.light{color-scheme:light}
+
+/* Search results: replaces the original inline style="padding:4px 8px" and
+   style="padding:8px" on the results header / empty message. */
+.srch-head{padding:4px 8px}
+.srch-empty{padding:8px}
+
+/* Result rows rendered as button.res (type button, class res): strip the
+   button chrome. .res:hover already supplies the hover transform/border. */
+button.res{display:block;width:100%;font:inherit;color:inherit;text-align:left}
+
+/* Keyboard focus ring. */
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* Visually hidden text (e.g. the h2 that keeps the Exam/Year views' heading
+   order h1 -> h2 -> h3 without changing the visible design). */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Light theme: the raw --c accent is a saturated colour that fails text
+   contrast on the white card (1.5:1 for chemistry #a3e635, 2.8:1 for HY
+   #f97316, ...). Mix it toward --ink for the coloured label text only
+   (term/CT labels in `.card>details>summary b`, hovered exam-list rows):
+   worst case becomes ~5.4:1. Dark theme and the original rule are untouched. */
+html.light .card>details>summary b{color:color-mix(in srgb,var(--c) 45%,var(--ink))}
+html.light li:hover{color:color-mix(in srgb,var(--c) 45%,var(--ink))}
+
+/* Exam-card topic rows are now <button class="lnk"> inside <li> (keyboard
+   operable): strip the button chrome so they look like the original rows. */
+.lnk{border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+
+/* Narrow phones (< 350px): the 310px grid track minimum overflowed the
+   viewport; collapse to one fluid column. No effect at 350px and wider. */
+@media (max-width: 350px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Reduced motion: no flash, no progress-bar easing, no hover nudges. */
+@media (prefers-reduced-motion: reduce) {
+  .flash { animation: none; }
+  .xp i { transition: none; }
+  .tab, .tab:hover, .tab:active, .links a, .links a:hover, .links a:active, .res:hover { transition: none; transform: none; }
+}
