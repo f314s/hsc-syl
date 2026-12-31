@@ -113,10 +113,3 @@ export interface SearchResult {
   topic: TopicNode;
   score: number;
 }
-
-export interface StudyLink {
-  name: string;
-  url: string;
-  yt?: boolean;
-  title?: string;
-}

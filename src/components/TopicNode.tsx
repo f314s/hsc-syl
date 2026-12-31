@@ -1,11 +1,9 @@
 'use client';
 
-import { useState } from 'react';
 import { T } from '@/data/syllabus';
 import type { DetailsHandlers, TreeHandlers } from '@/lib/types';
-import { linksFor } from '@/lib/links';
+import { ytSearchFor } from '@/lib/links';
 import { Chip } from './Chip';
-import { TopicLinks } from './TopicLinks';
 
 export interface TopicNodeProps extends TreeHandlers, DetailsHandlers {
   id: string;
@@ -15,9 +13,8 @@ export interface TopicNodeProps extends TreeHandlers, DetailsHandlers {
 /**
  * One syllabus topic, recursive (original `node(id, d)`, lines 97-99).
  *
- * Leaf: a `.leaf` row with the done checkbox, CT chips, a 🔗 toggle and the
- * study-link box (links are built lazily on first open, like the original
- * filled `box.innerHTML` on first click).
+ * Leaf: a `.leaf` row with the done checkbox, CT chips and a 🔗 link that
+ * opens the topic's YouTube search directly in a new tab (no expansion box).
  *
  * Branch: a `<details data-id>` with a `<summary>` carrying the title, the
  * percentage badge and the chips, and one TopicNode per child. Top-level
@@ -27,8 +24,6 @@ export interface TopicNodeProps extends TreeHandlers, DetailsHandlers {
  */
 export function TopicNode(props: TopicNodeProps) {
   const { id, depth, done, pctOf, chipsOf, onToggleDone, openMap, onToggleOpen, registerAnchor, flashId } = props;
-  // Hooks first: the links box is the only local state, closed on first render (SSR-safe).
-  const [linksOpen, setLinksOpen] = useState(false);
 
   const t = T[id];
   if (!t) return null;
@@ -36,6 +31,7 @@ export function TopicNode(props: TopicNodeProps) {
   const leaf = t.kids.length === 0;
   const isFlash = flashId === id;
   const chips = chipsOf(id);
+  const yt = leaf ? ytSearchFor(id) : null;
 
   if (leaf) {
     return (
@@ -56,20 +52,18 @@ export function TopicNode(props: TopicNodeProps) {
         {chips.map((c) => (
           <Chip key={c}>{c}</Chip>
         ))}
-        <button
-          type="button"
-          className="lk"
-          title="Study links"
-          aria-label={`Study links for ${t.title}`}
-          aria-expanded={linksOpen}
-          aria-controls={`links-${id}`}
-          onClick={() => setLinksOpen((v) => !v)}
-        >
-          🔗
-        </button>
-        <div className="links" id={`links-${id}`} hidden={!linksOpen}>
-          {linksOpen ? <TopicLinks links={linksFor(id)} /> : null}
-        </div>
+        {yt && (
+          <a
+            href={yt.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lk"
+            title={`YouTube search for: ${yt.query}`}
+            aria-label={`Search YouTube for ${t.title}`}
+          >
+            🔗
+          </a>
+        )}
       </div>
     );
   }
