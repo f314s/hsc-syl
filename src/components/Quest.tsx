@@ -16,6 +16,7 @@ import { useHotkeys } from '@/hooks/useHotkeys';
 import { useFlash } from '@/hooks/useFlash';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { AccountMenu } from '@/components/AccountMenu';
 import { SearchBox } from '@/components/SearchBox';
 import { ProgressBar } from '@/components/ProgressBar';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -27,7 +28,12 @@ import { SearchResults } from '@/components/sections/SearchResults';
 
 const TAB_KEYS: TabKey[] = ['subject', 'exam', 'year'];
 
-export default function Quest() {
+export interface QuestProps {
+  /** Signed-in username (from the server-side session); shown in the header. */
+  username: string;
+}
+
+export default function Quest({ username }: QuestProps) {
   // Original `S` (line 107) plus the search query.
   const [tab, setTab] = useState<TabKey>('subject');
   const [sid, setSid] = useState<string>(subs[0].id);
@@ -146,6 +152,7 @@ export default function Quest() {
         search={<SearchBox value={query} onChange={setQuery} inputRef={searchRef} />}
         progress={<ProgressBar done={done} />}
         themeToggle={<ThemeToggle light={light} onToggle={toggle} />}
+        account={<AccountMenu username={username} />}
         tabs={<TabBar tab={tab} onSelect={onSelectTab} />}
       />
       <main id="main">
